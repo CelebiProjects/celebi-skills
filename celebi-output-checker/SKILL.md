@@ -63,6 +63,9 @@ Inspect all expected indices, not only the first available result. Full cache
 publication requires all repeats to succeed; diagnostics are not a complete
 ensemble. In the Gaussian example, expect 100 `fit.json` files and 100 CSV rows,
 and distinguish analytic Gaussian ML errors from numerical optimizer convergence.
+On REANA, nested file listings or archive responses are expanded during collection;
+preserved numeric directories and a no-failure download marker are stronger evidence
+than the top-level API entry alone. Terminal details should retain failed indices.
 
 ## Download and view
 

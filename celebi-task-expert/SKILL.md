@@ -120,6 +120,13 @@ substitute. `lb-conda/PACKAGE/YYYY-MM-DD` is a separate reserved environment for
 Do not combine it with `lb_run`. If task commands are non-empty, the task-level
 `lb_run` contract replaces the linked algorithm's along with its commands.
 
+When an ordinary Task needs LHCb APD authentication, run `celebi-cli add-apd-token
+TOKEN` from that Task. The token belongs in git-excluded `.celebi/config.local.json`,
+not `celebi.yaml`, commands, parameters, or an Algorithm. Submission refreshes the
+deposited secret even when the impression identity is unchanged; Yuki exposes only
+the path through `APD_USER_TOKEN_FILE` for ordinary and repeated Tasks, including
+`lb-conda` execution.
+
 ## Paths, submission, and results
 
 A producing task's retained files are commonly at `ALIAS/stageout/FILE` in the

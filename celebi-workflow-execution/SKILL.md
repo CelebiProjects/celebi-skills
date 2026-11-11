@@ -49,6 +49,10 @@ instance 7; ordinary `log` index still means command number. Successful instance
 can be preserved by Snakemake in the same workspace, but a new Celebi workflow
 may run all N again. There is no cross-workflow per-index reuse or index retry
 CLI. Do not remove failed-workflow cache fences to force a retry.
+Detailed status retains failed subtask indices after terminal failure. A short
+subtask that runs and fails between polls is still a runtime failure when backend
+logs show execution; do not misdiagnose it as workflow construction failure from
+an older local `built` snapshot.
 
 Use `status` and `log INDEX` for task progress, `engine-logs` for orchestration
 failures, and `engine-logs --fetch` when a fresh backend fetch is needed.

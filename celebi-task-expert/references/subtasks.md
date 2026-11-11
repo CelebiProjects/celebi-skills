@@ -80,6 +80,11 @@ validation only. Do not report a remote deployment or online run from that alone
 index and subtask index are different. Logs and status files are under
 `logs/<number>/`. Status files record running/failed/finished; missing means
 not started, and an abrupt termination may leave running stale.
+Live and terminal details retain failed indices. If a short execution starts and
+fails between status polls, backend subtask evidence classifies it as a runtime
+failure rather than a construction failure. REANA collection expands nested file
+listings and archives while preserving numeric output/log directories; verify every
+expected index rather than treating one downloaded marker as ensemble completeness.
 
 The Task completion marker and full cache are published after every instance
 succeeds. Snakemake `--rerun-incomplete` can preserve successful instances in

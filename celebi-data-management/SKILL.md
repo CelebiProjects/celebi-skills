@@ -1,6 +1,6 @@
 ---
 name: celebi-data-management
-description: Register local, SSH, or XRootD data as Celebi tasks, attach existing Yuki impressions, verify data identity, and transfer stageout files between Yuki and runners.
+description: Register local, SSH, or XRootD data as Celebi tasks, attach or share Yuki impressions, verify data identity, and transfer stageout files between Yuki and runners.
 ---
 
 # Register and move Celebi data
@@ -88,6 +88,30 @@ requests overwrite, not validation. Inspect transferred, skipped, and failed fil
 then confirm data location and the files needed by downstream tasks. A registry
 entry or zero exit code alone does not establish a complete copy. `refresh-distribution`
 refreshes the registry; it is not a data transfer.
+
+## Share complete impressions through SSH
+
+`share-ssh-impressions` moves complete immutable Task snapshots through a registered
+SSH runner's managed impression store. It is distinct from `transfer`, which selects
+stageout files between service locations.
+
+```bash
+celebi-cli share-ssh-impressions --export RUNNER
+celebi-cli share-ssh-impressions --import RUNNER
+```
+
+Run it from a Task for one active impression or from a directory/project for its
+descendant Tasks. Algorithms are not valid scopes. Import refreshes the current
+Task impression before requesting the operation; export uses the selected active
+IDs. `--force` permits replacement at the destination and must not be used merely
+to hide an identity conflict. Inspect the asynchronous result count and UUIDs.
+
+For APD-backed data lists or execution Tasks, keep the APD token in
+`.celebi/config.local.json` via `add-apd-token`; never place it in Task YAML,
+commands, parameters, or reports. Celebi/Yuki 1.1.0 excludes every
+`config.local.json` and `lbapi_key.json` from SSH impression sharing in both
+directions. Do not weaken this filename filter or copy those credentials into a
+differently named shared file.
 
 ## Timeouts and partial completion
 

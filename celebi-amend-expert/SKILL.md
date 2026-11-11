@@ -41,6 +41,7 @@ metadata and dependency edges through Celebi commands.
 | Completed job with absent local outputs | Check `whereabouts`, runner listings, and collection selection; outputs are remote |
 | Repeated-task output missing | Code must write literal `stageout/index/`; caches and aliases use numeric `stageout/<number>/` |
 | One repeat failed or summary incomplete | Inspect `log COMMAND --subtask N`, verify input partition and expected index coverage |
+| SSH setup Snakefile fails before user code | Confirm Celebi/Yuki 1.1.0 or newer; older generation did not safely encode quotes and literal `{}` from cached-input `find -exec` commands |
 
 ## Non-obvious configuration checks
 

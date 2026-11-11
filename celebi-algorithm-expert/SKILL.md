@@ -36,10 +36,11 @@ substitution is textual, not argument escaping. Do not reuse parameter names for
 reserved path placeholders (`code`, `workspace`, `output`) or input aliases.
 
 For LHCb releases, an algorithm may add an `lb_run` mapping with required string
-fields `project` and `version`, plus optional `platform`; these fields support task
-parameter substitution. Yuki then wraps only the user commands with `lb-run` and
-adds the `lhcb.cern.ch` CVMFS requirement. The normal `environment` remains the
-base container/Conda environment and must be ABI-compatible. Alternatively,
+fields `project` and `version`, plus optional `platform` and `nightly`; these fields
+support task parameter substitution. Yuki then wraps only the user commands with
+`lb-run` and adds the `lhcb.cern.ch` CVMFS requirement. A nightly additionally
+requires `lhcbdev.cern.ch`. The normal `environment` remains the base
+container/Conda environment and must be ABI-compatible. Alternatively,
 `environment: lb-conda/PACKAGE/YYYY-MM-DD` selects a dated LbConda environment.
 The two mechanisms cannot be combined.
 

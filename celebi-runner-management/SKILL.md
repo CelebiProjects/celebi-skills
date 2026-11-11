@@ -110,6 +110,10 @@ LHCb dated Conda environments are a reserved runtime form, not project-managed
 prefix names: `lb-conda/PACKAGE/YYYY-MM-DD`. Yuki mounts `lhcb.cern.ch` and wraps
 each user command with `lb-conda PACKAGE/DATE`; the runner/base system still needs
 compatible CVMFS access. Do not combine `lb-conda/...` with a YAML `lb_run` block.
+For `lb_run`, `project` and `version` are required strings; `platform` and
+`nightly` are optional and may use Task parameters. Nightly execution also needs
+the `lhcbdev.cern.ch` CVMFS repository. Treat a missing repository or executable as
+a runner capability problem, not a reason to silently replace the scientific release.
 
 ## REANA booking
 

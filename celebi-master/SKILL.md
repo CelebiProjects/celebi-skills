@@ -37,6 +37,13 @@ A Task's optional `subtasks: N` repeats one definition for integer indices
 reference the entire upstream Task. Use `celebi-task-expert` for this contract
 and the generate–100 Gaussian fits–summary example.
 
+Celebi 1.1.0 also lets ordinary execution Tasks use a git-excluded APD token.
+`add-apd-token` stores it in local configuration; submission refreshes the
+deposited secret, and Yuki stages a mode-`0600` token file without embedding the
+value in commands or logs. Complete immutable Task impressions can be exported
+to or imported from a registered SSH runner with `share-ssh-impressions`; this
+is snapshot sharing, not the same operation as transferring selected stageout.
+
 ## Choose a skill
 
 | Work | Skill |
@@ -112,8 +119,8 @@ the default task to run; use `celebi-runner-management` for details.
 
 ## Source of truth
 
-This revision was checked against local Celebi and Yuki source trees, including
-their uncommitted subtasks implementation and the 100-toy example, on 2026-10-25.
+This revision was checked against the CelebiChrono and Yuki 1.1.0 source trees,
+including the repeated-Task implementation and 100-toy example, on 2026-11-11.
 Prefer executable code and tests over older plans or CLI docstrings
 when they disagree. Verify the installed version with `celebi-cli --help` and
 command-specific help before using a feature absent from an older deployment.
