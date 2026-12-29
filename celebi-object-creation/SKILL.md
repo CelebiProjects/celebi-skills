@@ -5,6 +5,12 @@ description: Create and link Celebi project objects, including nested directorie
 
 # Create Celebi objects
 
+Read the parent README for the local objective. Give new objects a scoped
+README prompt. For variants use `celebi-cli cp Base DevA` from the parent.
+Copy a Task for parameter variations or its containing subtree for independent
+code changes. Check actual predecessors and update the copied README with
+the new question. See celebi-analysis for parallel work and consolidation.
+
 Inspect the intended parent with `celebi-cli ls` before creation. Projects and
 directories can contain tasks, algorithms, and nested directories. Use Celebi
 creation commands so metadata is initialized correctly.
@@ -22,6 +28,10 @@ Data flavors have metadata `object_type: task`. A normal task can execute a link
 algorithm or its own non-empty YAML `commands`. Do not require every task to have
 an algorithm. Use ordinary filesystem operations for source files, and CLI `mv` or
 `cp` for object moves/copies so graph relationships are maintained.
+
+Keep Project and Directory levels free of loose files and unmanaged folders.
+Place code inside its Task or Algorithm. Use project .celebi-workaround
+for local scratch. Check hidden files against celebi-code-quality.
 
 ## Algorithm-backed task
 

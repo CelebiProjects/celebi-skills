@@ -8,7 +8,15 @@ description: Configure Celebi tasks with linked algorithms or inline commands, r
 Create with `celebi-cli create-task NAME` under a project or directory, then work
 from the task directory. Inspect existing `celebi.yaml`, `ls`, and `status` before
 editing. Use CLI operations for dependency/metadata changes; source and task YAML
-are editable. Keep a short README describing inputs and retained outputs.
+are editable. Read the Task README with its parent goals and linked
+Algorithm specification first. Capture concrete inputs and aliases, selections,
+units, parameters, outputs and relevant validation in the existing README.
+Follow approved values in production. For competing parameter choices
+use separate Task copies with the shared Algorithm (see celebi-analysis).
+
+Apply celebi-code-quality to inline code, command strings and parameter
+values. Pass deterministic seeds to stochastic methods. Use declared
+aliases and relative runtime paths, never impression IDs or absolute paths.
 
 ## Select the command source
 

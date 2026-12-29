@@ -5,6 +5,11 @@ description: Diagnose and repair existing Celebi tasks and algorithms using conf
 
 # Repair an existing Celebi workflow
 
+Compare the affected version's README with actual behavior. Fix and retest
+implementation defects. Escalate ambiguous physics choices to the analyst.
+For alternative methods, use celebi-analysis and `celebi-cli cp` on the
+affected subtree before experimenting. Preserve the approved baseline.
+
 Identify the task, impression, requested runner, and reported symptom. Inspect
 before modifying source or configuration:
 
@@ -22,6 +27,10 @@ Use `engine-logs --fetch` for a fresh backend view. `changes` and `history` help
 identify edits; `trace IMPRESSION_ID` compares DAG provenance, not execution logs.
 Read `.celebi/config.json` and local configuration when useful, but change managed
 metadata and dependency edges through Celebi commands.
+
+Apply celebi-code-quality to repairs. Preserve reproducible seed streams,
+use relative runtime paths and input aliases, and keep debug files outside
+the object tree or in project .celebi-workaround.
 
 ## Diagnose the layer
 

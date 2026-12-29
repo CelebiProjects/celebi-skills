@@ -5,6 +5,10 @@ description: Submit and monitor configured Celebi workflows through Yuki, verify
 
 # Execute a Celebi workflow
 
+For production work, use the approved README and record the Task impression
+and actual workflow ID with the artifacts. Distinguish execution, collection
+and scientific review. Route analysis-level checks to celebi-review.
+
 Work from the intended task or container object. Inspect `celebi-cli ls`, `status`,
 and `predecessors` for commands, inputs, and requested runner before submission.
 Algorithms are not submitted directly. Project/directory submission includes

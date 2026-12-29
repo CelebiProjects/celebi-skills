@@ -7,8 +7,18 @@ description: Create or edit reusable Celebi algorithm code and command templates
 
 Inspect the existing algorithm and its consuming tasks before changing their
 contract. Create an algorithm with `celebi-cli create-algorithm NAME` from a project
-or directory object. Edit its source and `celebi.yaml`; keep its README concise.
+or directory object. Read the Algorithm README and relevant parent and
+consumer specifications before coding. Edit source and `celebi.yaml`.
+For development preserve the research question. For production document
+the formula, conventions, normalization, units, edge cases, outputs and
+checks needed for independent implementation. Keep application-specific
+values on Tasks. Resolve consequential gaps with the analyst.
 Use Celebi commands for `.celebi` metadata changes.
+
+Apply celebi-code-quality when writing or changing code. Seed each RNG
+explicitly, deriving streams from stable indices. Use input aliases and
+relative paths. Never embed impression IDs or absolute paths. Keep source
+inside its owning object.
 
 ## Commands and parameters
 

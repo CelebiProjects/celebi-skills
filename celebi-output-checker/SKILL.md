@@ -5,6 +5,10 @@ description: Inspect Celebi task logs and scientific results, collect selected r
 
 # Inspect Celebi results
 
+For an analysis review, compare results with the applicable README and
+identify the run, plots and numbers supporting each finding. Use celebi-review
+for implementation or cross-task checks. Mark missing evidence explicitly.
+
 Set the working directory to the intended task and establish the impression and
 execution state before interpreting results:
 

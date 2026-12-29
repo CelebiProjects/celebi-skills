@@ -44,10 +44,36 @@ value in commands or logs. Complete immutable Task impressions can be exported
 to or imported from a registered SSH runner with `share-ssh-impressions`; this
 is snapshot sharing, not the same operation as transferring selected stageout.
 
+## Work from the README
+
+For analysis design, implementation, modification or review, read the target
+README.md and relevant Project, Directory, Algorithm, Task and input
+descriptions first. Use them as the natural-language prompt within the
+user's scope. Preserve the user's question and constraints when updating
+documentation. Read the applicable specialist instructions before coding.
+
+Use celebi-analysis for exploratory or approved work and celebi-review for
+verification. An open research question allows investigation. An approved
+production procedure constrains implementation. Track this per Task.
+Use `celebi-cli cp` to isolate alternative implementations. Coordinate
+selection with the analyst before consolidating with `mv` and authorized
+`rm`. No additional project management files are required.
+
+## Quality rules for analysis work
+
+For code, configuration and review use celebi-code-quality. Seed all random
+operations deterministically. Use declared inputs and relative runtime paths,
+never hard-coded impression references or absolute paths. Keep source in
+Tasks or Algorithms and scratch outside the object tree or in the project's
+.celebi-workaround. Inspect unexpected files without silently deleting them.
+
 ## Choose a skill
 
 | Work | Skill |
 |------|-------|
+| Audit seeds, path portability, direct impression references or repository layout | `celebi-code-quality` |
+| Develop from README, compare parallel alternatives or implement an approved analysis | `celebi-analysis` |
+| Check implementation, independently reproduce a calculation or audit analysis design | `celebi-review` |
 | Explore objects, paths, or dependency edges | `celebi-navigation` |
 | Create directories, algorithms, tasks, or data pointers | `celebi-object-creation` |
 | Implement reusable computation and its command template | `celebi-algorithm-expert` |

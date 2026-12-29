@@ -5,6 +5,11 @@ description: Inspect Celebi provenance, create immutable snapshots, publish book
 
 # Manage impressions and retained execution data
 
+For consolidation, compare impression IDs and links before and after
+`celebi-cli mv`. Existing consumers follow the moved object. After dependency
+or method changes, identify affected descendants and revisit their checks
+with celebi-review. Keep object removal separate from storage cleanup.
+
 Use this skill for provenance, immutable snapshotting, bookkeeping publication,
 snapshot storage, archive transfer, or requested cleanup. Routine execution and
 file collection belong to their respective skills.

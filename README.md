@@ -8,6 +8,9 @@ its Yuki execution and data service.
 | Skill | Description |
 |-------|-------------|
 | `celebi-master` | Master skill for system overview and routing to specialized skills |
+| `celebi-analysis` | Develop from READMEs, coordinate parallel studies and implement approved procedures |
+| `celebi-code-quality` | Check reproducibility, runtime paths, impression references and repository layout |
+| `celebi-review` | Check implementations, reproduce calculations and trace analysis design |
 | `celebi-navigation` | Explore project structure with `celebi-cli tree` and `celebi-cli ls` |
 | `celebi-object-creation` | Create tasks, algorithms, and directories |
 | `celebi-workflow-execution` | Submit and monitor workflow execution |
@@ -30,6 +33,9 @@ Install individual skills using the `npx skills` CLI:
 npx skills add CelebiProjects/celebi-skills@celebi-master
 
 # Install specific skills as needed
+npx skills add CelebiProjects/celebi-skills@celebi-analysis
+npx skills add CelebiProjects/celebi-skills@celebi-review
+npx skills add CelebiProjects/celebi-skills@celebi-code-quality
 npx skills add CelebiProjects/celebi-skills@celebi-navigation
 npx skills add CelebiProjects/celebi-skills@celebi-object-creation
 npx skills add CelebiProjects/celebi-skills@celebi-workflow-execution
@@ -61,6 +67,30 @@ npx skills add /path/to/celebi-skills --skill '*' --agent codex claude-code -g -
 The master skill's declared name is `celebi`, so installers may use that directory
 name even though its source folder is `celebi-master`. Back up older installations
 before replacement and avoid retaining two stale copies with the same skill name.
+
+## Working from README.md
+
+Use the existing Project and Directory READMEs to describe the question and
+constraints. The Algorithm describes the method and each Task specifies its
+application. No extra review or development files are required.
+
+- “Develop MassFit according to its README. Compare two background models
+  in parallel with the same selection.” See [analysis](celebi-analysis/SKILL.md)
+  and [parallel development](celebi-analysis/references/parallel-development.md).
+- “Keep DevA as Nominal and show which consumers would need to change.”
+  Specify which copies to delete when ready.
+- “Implement the approved fit and check the weighted spectrum against the
+  analysis design.” See [review](celebi-review/SKILL.md).
+
+## Analysis code quality
+
+From this checkout, run the [read-only quality check](celebi-code-quality/SKILL.md)
+against an analysis project. Review the reported candidates before making
+changes. It does not submit jobs or modify the analysis.
+
+```bash
+python3 celebi-code-quality/scripts/check.py /path/to/analysis-project
+```
 
 ## About Celebi
 
